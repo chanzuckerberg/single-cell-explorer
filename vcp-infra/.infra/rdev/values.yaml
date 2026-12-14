@@ -1,10 +1,7 @@
 stack:
   global:
-    ingress:
-      annotations:
-        nginx.ingress.kubernetes.io/auth-type: basic
-        nginx.ingress.kubernetes.io/auth-secret: basic-auth
-        nginx.ingress.kubernetes.io/auth-realm: "Authentication Required - foo"
+    oidcProxy:
+      enabled: false
   services:
     explorer:
       serviceAccount:
@@ -15,8 +12,19 @@ stack:
       image:
         tag: sha-14fc6b5
       replicaCount: 1
-      ingress:
-        oidcProtected: false
+      gateway:
+        enabled: true
+        securityPolicy: oidc-protected-default
+        skipAuth:
+          - path: /cellxgene/health
+            method: GET
+        paths:
+          - path: /w/
+            pathType: Prefix
+          - path: /e/
+            pathType: Prefix
+          - path: /cellxgene/
+            pathType: Prefix
       env:
         # env vars common to all deployment stages
         - name: AWS_REGION
