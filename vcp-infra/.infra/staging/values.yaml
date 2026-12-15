@@ -1,8 +1,10 @@
 stack:
   global:
     ingress:
+      # The shared host platform.staging.virtual-cells.czi.technology is not
+      # listed: vcp-entity-registry serves it on Envoy Gateway and forwards the
+      # explorer paths to the oauth2-proxy of this stack.
       rules:
-        - host: platform.staging.virtual-cells.czi.technology
         - host: explorer.platform.staging.virtual-cells.czi.technology
     oidcProxy:
       extraArgs:
@@ -10,6 +12,8 @@ stack:
         - --cookie-expire=24h
         - --cookie-domain=.staging.virtual-cells.czi.technology
         - --whitelist-domain=vcp-staging.auth.us-west-2.amazoncognito.com
+        # The chart adds this flag only for hosts in ingress.rules.
+        - --whitelist-domain=platform.staging.virtual-cells.czi.technology
         - --request-logging=false
         - --set-xauthrequest=true
         - --skip-auth-preflight
@@ -24,7 +28,8 @@ stack:
         tag: sha-74ee61e
       replicaCount: 1
       # Nginx Ingress and Envoy Gateway serve the explorer paths together.
-      # Nginx keeps the DNS records (gateway.dnsOwner: ingress).
+      # Envoy Gateway has the DNS records (gateway.dnsOwner: gateway). The
+      # chart puts the external-dns exclude annotation on the Ingress objects.
       ingress:
         enabled: true
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
@@ -32,7 +37,7 @@ stack:
       # platform.staging.virtual-cells.czi.technology and forwards these paths here.
       gateway:
         enabled: true
-        dnsOwner: ingress
+        dnsOwner: gateway
         paths:
           - path: /w/
             pathType: Prefix
