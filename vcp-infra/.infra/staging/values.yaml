@@ -1,9 +1,7 @@
 stack:
   global:
     ingress:
-      # The shared host platform.staging.virtual-cells.czi.technology is not
-      # listed: vcp-entity-registry serves it on Envoy Gateway and forwards the
-      # explorer paths to the oauth2-proxy of this stack.
+      # The shared host is not listed (see services.explorer.gateway).
       rules:
         - host: explorer.platform.staging.virtual-cells.czi.technology
     oidcProxy:
@@ -28,13 +26,13 @@ stack:
         tag: sha-74ee61e
       replicaCount: 1
       # Nginx Ingress and Envoy Gateway serve the explorer paths together.
-      # Envoy Gateway has the DNS records (gateway.dnsOwner: gateway). The
-      # chart puts the external-dns exclude annotation on the Ingress objects.
+      # Envoy Gateway has the DNS records.
       ingress:
         enabled: true
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
       # Envoy Gateway, vcp-entity-registry serves the shared host
-      # platform.staging.virtual-cells.czi.technology and forwards these paths here.
+      # platform.staging.virtual-cells.czi.technology and forwards /w/, /e/ and
+      # /cellxgene/ here.
       gateway:
         enabled: true
         dnsOwner: gateway
