@@ -27,11 +27,9 @@ stack:
       # Nginx keeps the DNS records (gateway.dnsOwner: ingress).
       ingress:
         enabled: true
-      # The HTTPRoutes send the paths to the oauth2-proxy of the stack
-      # (ingress.oidcProtected in common.yaml), which does the Cognito login.
-      # The shared host platform.staging.virtual-cells.czi.technology is not
-      # on the gateway here: vcp-entity-registry owns that host on Envoy Gateway
-      # and forwards /w/, /e/ and /cellxgene/ to the oauth2-proxy of this stack.
+      # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
+      # Envoy Gateway, vcp-entity-registry serves the shared host
+      # platform.staging.virtual-cells.czi.technology and forwards these paths here.
       gateway:
         enabled: true
         dnsOwner: ingress
