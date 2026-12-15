@@ -63,6 +63,11 @@ stack:
           - host: explorer.platform.staging.virtual-cells.czi.technology
             vanity:
               enabled: true
+        # No limit on the total request time. Nginx limits only the idle time
+        # between reads (proxy-read-timeout).
+        timeouts:
+          request: "0s"
+          backendRequest: "0s"
       resources:
         limits:
           cpu: 4
