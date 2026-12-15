@@ -27,6 +27,29 @@ stack:
       image:
         tag: sha-74ee61e
       replicaCount: 3
+      # Nginx Ingress and Envoy Gateway serve the explorer paths together.
+      # Nginx keeps the DNS records (gateway.dnsOwner: ingress).
+      ingress:
+        enabled: true
+      # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
+      # Envoy Gateway, vcp-entity-registry serves the shared host
+      # virtualcellmodels.cziscience.com and forwards these paths here.
+      gateway:
+        enabled: true
+        dnsOwner: ingress
+        paths:
+          - path: /w/
+            pathType: Prefix
+          - path: /e/
+            pathType: Prefix
+          - path: /cellxgene/
+            pathType: Prefix
+          - path: /oauth2
+            pathType: Prefix
+        rules:
+          - host: explorer.virtualcellmodels.cziscience.com
+            vanity:
+              enabled: true
       resources:
         limits:
           cpu: 64
