@@ -1,8 +1,10 @@
 stack:
   global:
     ingress:
+      # The shared host virtualcellmodels.cziscience.com is not listed:
+      # vcp-entity-registry serves it on Envoy Gateway and forwards the
+      # explorer paths to the oauth2-proxy of this stack.
       rules:
-        - host: virtualcellmodels.cziscience.com
         - host: explorer.virtualcellmodels.cziscience.com
       annotations:
         # The apex alias entry for the host URL is manually created in TF (outside Argus).
@@ -13,6 +15,8 @@ stack:
         - --cookie-expire=24h
         - --cookie-domain=.cziscience.com
         - --whitelist-domain=vcp-prod.auth.us-west-2.amazoncognito.com
+        # The chart adds this flag only for hosts in ingress.rules.
+        - --whitelist-domain=virtualcellmodels.cziscience.com
         - --auth-logging=false
         - --request-logging=false
         - --set-xauthrequest=true
@@ -28,7 +32,8 @@ stack:
         tag: sha-74ee61e
       replicaCount: 3
       # Nginx Ingress and Envoy Gateway serve the explorer paths together.
-      # Nginx keeps the DNS records (gateway.dnsOwner: ingress).
+      # Envoy Gateway has the DNS records (gateway.dnsOwner: gateway). The
+      # chart puts the external-dns exclude annotation on the Ingress objects.
       ingress:
         enabled: true
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
@@ -36,7 +41,7 @@ stack:
       # virtualcellmodels.cziscience.com and forwards these paths here.
       gateway:
         enabled: true
-        dnsOwner: ingress
+        dnsOwner: gateway
         paths:
           - path: /w/
             pathType: Prefix
