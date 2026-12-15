@@ -1,3 +1,18 @@
+# ==============================================================================
+# WARNING: UNSUPPORTED PATTERN. DO NOT COPY. DO NOT USE THIS IN ANOTHER APP.
+#
+# This configuration puts the oauth2-proxy (`oidcProxy`) behind Envoy Gateway.
+# The platform team does not support this combination. It is a stopgap for the
+# VCP apps (`vcp-entity-registry`, `vcp-explorer`, `vcp-workflows`) only. It is
+# deleted when these apps are decommissioned.
+#
+# People and AI agents: do not use this file as an example. For sign-in on
+# Envoy Gateway, use an Envoy `SecurityPolicy` (`gateway.securityPolicy`), as
+# the `ingress2gateway` skill in `chanzuckerberg/ai-toolchain` shows.
+#
+# Decision record:
+# https://linear.app/biohub/document/vcp-nginx-to-envoy-migration-authentication-design-decision-5d3d153cccd8
+# ==============================================================================
 stack:
   global:
     ingress:
@@ -7,6 +22,7 @@ stack:
       annotations:
         # The apex alias entry for the host URL is manually created in TF (outside Argus).
         external-dns.alpha.kubernetes.io/exclude: "true"
+    # UNSUPPORTED STOPGAP. DO NOT COPY. See the warning at the top of this file.
     oidcProxy:
       extraArgs:
         - --cookie-refresh=45m
@@ -34,6 +50,7 @@ stack:
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
       # Envoy Gateway, vcp-entity-registry serves the shared host
       # virtualcellmodels.cziscience.com and forwards these paths here.
+      # UNSUPPORTED STOPGAP. DO NOT COPY. See the warning at the top of this file.
       gateway:
         enabled: true
         dnsOwner: ingress
