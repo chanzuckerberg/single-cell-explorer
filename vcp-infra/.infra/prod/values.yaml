@@ -15,21 +15,25 @@
 # ==============================================================================
 stack:
   global:
+    # Nginx is removed from the cluster. Envoy Gateway HTTPRoutes
+    # (services.explorer.gateway) are the only routes of this stack, so the
+    # chart renders no Ingress.
     ingress:
-      # The shared host is not listed (see services.explorer.gateway).
-      rules:
-        - host: explorer.virtualcellmodels.cziscience.com
-      annotations:
-        # The apex alias entry for the host URL is manually created in TF (outside Argus).
-        external-dns.alpha.kubernetes.io/exclude: "true"
+      enabled: false
     # UNSUPPORTED STOPGAP. DO NOT COPY. See the warning at the top of this file.
     oidcProxy:
       extraArgs:
+        # The chart sets --upstream and the --whitelist-domain of the vanity
+        # host only for a service that has an Ingress, so they are set here.
+        # They are the values the chart rendered with the Ingress.
+        - --upstream=http://caring-lemur-stack-explorer.argus-vcp-explorer-prod.svc.cluster.local:5000/w/
+        - --upstream=http://caring-lemur-stack-explorer.argus-vcp-explorer-prod.svc.cluster.local:5000/e/
+        - --upstream=http://caring-lemur-stack-explorer.argus-vcp-explorer-prod.svc.cluster.local:5000/cellxgene/
+        - --whitelist-domain=explorer.virtualcellmodels.cziscience.com
         - --cookie-refresh=45m
         - --cookie-expire=24h
         - --cookie-domain=.cziscience.com
         - --whitelist-domain=vcp-prod.auth.us-west-2.amazoncognito.com
-        # The chart adds this flag only for hosts in ingress.rules.
         - --whitelist-domain=virtualcellmodels.cziscience.com
         - --auth-logging=false
         - --request-logging=false
@@ -45,10 +49,7 @@ stack:
       image:
         tag: sha-74ee61e
       replicaCount: 3
-      # Nginx Ingress and Envoy Gateway serve the explorer paths together.
-      # Envoy Gateway has the DNS records.
-      ingress:
-        enabled: true
+      # Envoy Gateway has the DNS records. There is no Ingress (global.ingress).
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
       # Envoy Gateway, vcp-entity-registry serves the shared host
       # virtualcellmodels.cziscience.com and forwards /w/, /e/ and /cellxgene/ here.
