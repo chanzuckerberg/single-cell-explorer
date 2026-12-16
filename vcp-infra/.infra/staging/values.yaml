@@ -15,18 +15,25 @@
 # ==============================================================================
 stack:
   global:
+    # Nginx is removed from the cluster. Envoy Gateway HTTPRoutes
+    # (services.explorer.gateway) are the only routes of this stack, so the
+    # chart renders no Ingress.
     ingress:
-      # The shared host is not listed (see services.explorer.gateway).
-      rules:
-        - host: explorer.platform.staging.virtual-cells.czi.technology
+      enabled: false
     # UNSUPPORTED STOPGAP. DO NOT COPY. See the warning at the top of this file.
     oidcProxy:
       extraArgs:
+        # The chart sets --upstream and the --whitelist-domain of the vanity
+        # host only for a service that has an Ingress, so they are set here.
+        # They are the values the chart rendered with the Ingress.
+        - --upstream=http://assured-crane-stack-explorer.argus-vcp-explorer-staging.svc.cluster.local:5000/w/
+        - --upstream=http://assured-crane-stack-explorer.argus-vcp-explorer-staging.svc.cluster.local:5000/e/
+        - --upstream=http://assured-crane-stack-explorer.argus-vcp-explorer-staging.svc.cluster.local:5000/cellxgene/
+        - --whitelist-domain=explorer.platform.staging.virtual-cells.czi.technology
         - --cookie-refresh=45m
         - --cookie-expire=24h
         - --cookie-domain=.staging.virtual-cells.czi.technology
         - --whitelist-domain=vcp-staging.auth.us-west-2.amazoncognito.com
-        # The chart adds this flag only for hosts in ingress.rules.
         - --whitelist-domain=platform.staging.virtual-cells.czi.technology
         - --request-logging=false
         - --set-xauthrequest=true
@@ -41,10 +48,7 @@ stack:
       image:
         tag: sha-74ee61e
       replicaCount: 1
-      # Nginx Ingress and Envoy Gateway serve the explorer paths together.
-      # Envoy Gateway has the DNS records.
-      ingress:
-        enabled: true
+      # Envoy Gateway has the DNS records. There is no Ingress (global.ingress).
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
       # Envoy Gateway, vcp-entity-registry serves the shared host
       # platform.staging.virtual-cells.czi.technology and forwards /w/, /e/ and
