@@ -16,8 +16,8 @@
 stack:
   global:
     ingress:
+      # The shared host is not listed (see services.explorer.gateway).
       rules:
-        - host: platform.staging.virtual-cells.czi.technology
         - host: explorer.platform.staging.virtual-cells.czi.technology
     # UNSUPPORTED STOPGAP. DO NOT COPY. See the warning at the top of this file.
     oidcProxy:
@@ -26,6 +26,8 @@ stack:
         - --cookie-expire=24h
         - --cookie-domain=.staging.virtual-cells.czi.technology
         - --whitelist-domain=vcp-staging.auth.us-west-2.amazoncognito.com
+        # The chart adds this flag only for hosts in ingress.rules.
+        - --whitelist-domain=platform.staging.virtual-cells.czi.technology
         - --request-logging=false
         - --set-xauthrequest=true
         - --skip-auth-preflight
@@ -40,16 +42,17 @@ stack:
         tag: sha-74ee61e
       replicaCount: 1
       # Nginx Ingress and Envoy Gateway serve the explorer paths together.
-      # Nginx keeps the DNS records (gateway.dnsOwner: ingress).
+      # Envoy Gateway has the DNS records.
       ingress:
         enabled: true
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
       # Envoy Gateway, vcp-entity-registry serves the shared host
-      # platform.staging.virtual-cells.czi.technology and forwards these paths here.
+      # platform.staging.virtual-cells.czi.technology and forwards /w/, /e/ and
+      # /cellxgene/ here.
       # UNSUPPORTED STOPGAP. DO NOT COPY. See the warning at the top of this file.
       gateway:
         enabled: true
-        dnsOwner: ingress
+        dnsOwner: gateway
         paths:
           - path: /w/
             pathType: Prefix
