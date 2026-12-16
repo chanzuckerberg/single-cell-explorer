@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.20.5](https://github.com/chanzuckerberg/single-cell-explorer/compare/v1.20.4...v1.20.5) (2026-12-16)
+
+
+### Misc
+
+* **vcp-infra:** route vcp-explorer rdev through Envoy Gateway (AIP-1253) ([#1425](https://github.com/chanzuckerberg/single-cell-explorer/issues/1425)) ([7ef09a0](https://github.com/chanzuckerberg/single-cell-explorer/commit/7ef09a04fc184311c00a3fc88c9a8301d6e373b4))
+
+
+### Bug Fixes
+
+* **vcp-infra:** move vcp-explorer prod DNS to Envoy Gateway (AIP-1253) ([#1429](https://github.com/chanzuckerberg/single-cell-explorer/issues/1429)) ([082c612](https://github.com/chanzuckerberg/single-cell-explorer/commit/082c6124fe4e5e0da1a05f7ad34f2d7efcc9c08f))
+* **vcp-infra:** move vcp-explorer staging DNS to Envoy Gateway (AIP-1253) ([#1428](https://github.com/chanzuckerberg/single-cell-explorer/issues/1428)) ([0484e24](https://github.com/chanzuckerberg/single-cell-explorer/commit/0484e24927ace3910927e5642caa6f2749f9d226))
+* **vcp-infra:** remove the Envoy request time limit for vcp-explorer staging (AIP-1253) ([#1431](https://github.com/chanzuckerberg/single-cell-explorer/issues/1431)) ([607f000](https://github.com/chanzuckerberg/single-cell-explorer/commit/607f000cbcd1f7449cb228af9f5bf4f1770f6abb))
+* **vcp-infra:** serve vcp-explorer prod through Envoy Gateway next to Nginx (AIP-1253) ([#1427](https://github.com/chanzuckerberg/single-cell-explorer/issues/1427)) ([7231d6b](https://github.com/chanzuckerberg/single-cell-explorer/commit/7231d6b9f8623b46672472244cdb83ba900c47c7))
+* **vcp-infra:** serve vcp-explorer staging through Envoy Gateway next to Nginx (AIP-1253) ([#1426](https://github.com/chanzuckerberg/single-cell-explorer/issues/1426)) ([b5bf92b](https://github.com/chanzuckerberg/single-cell-explorer/commit/b5bf92bee3e1dd3663b9585a7d142719e3371944))
+
 ## [1.20.4](https://github.com/chanzuckerberg/single-cell-explorer/compare/v1.20.3...v1.20.4) (2026-12-03)
 
 
