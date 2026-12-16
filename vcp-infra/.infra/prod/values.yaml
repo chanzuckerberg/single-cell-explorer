@@ -43,7 +43,7 @@ stack:
         annotations:
           "eks.amazonaws.com/role-arn": arn:aws:iam::339713142298:role/virtual-cells-platform-backend-prod
       image:
-        tag: sha-74ee61e
+        tag: sha-ba17ebd
       replicaCount: 3
       # Nginx Ingress and Envoy Gateway serve the explorer paths together.
       # Envoy Gateway has the DNS records.
