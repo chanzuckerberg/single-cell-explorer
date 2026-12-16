@@ -16,8 +16,8 @@
 stack:
   global:
     ingress:
+      # The shared host is not listed (see services.explorer.gateway).
       rules:
-        - host: virtualcellmodels.cziscience.com
         - host: explorer.virtualcellmodels.cziscience.com
       annotations:
         # The apex alias entry for the host URL is manually created in TF (outside Argus).
@@ -29,6 +29,8 @@ stack:
         - --cookie-expire=24h
         - --cookie-domain=.cziscience.com
         - --whitelist-domain=vcp-prod.auth.us-west-2.amazoncognito.com
+        # The chart adds this flag only for hosts in ingress.rules.
+        - --whitelist-domain=virtualcellmodels.cziscience.com
         - --auth-logging=false
         - --request-logging=false
         - --set-xauthrequest=true
@@ -44,16 +46,16 @@ stack:
         tag: sha-74ee61e
       replicaCount: 3
       # Nginx Ingress and Envoy Gateway serve the explorer paths together.
-      # Nginx keeps the DNS records (gateway.dnsOwner: ingress).
+      # Envoy Gateway has the DNS records.
       ingress:
         enabled: true
       # The HTTPRoutes send these paths to the oauth2-proxy (Cognito login). On
       # Envoy Gateway, vcp-entity-registry serves the shared host
-      # virtualcellmodels.cziscience.com and forwards these paths here.
+      # virtualcellmodels.cziscience.com and forwards /w/, /e/ and /cellxgene/ here.
       # UNSUPPORTED STOPGAP. DO NOT COPY. See the warning at the top of this file.
       gateway:
         enabled: true
-        dnsOwner: ingress
+        dnsOwner: gateway
         paths:
           - path: /w/
             pathType: Prefix
